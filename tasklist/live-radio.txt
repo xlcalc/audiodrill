@@ -17,6 +17,7 @@ Find more stations in <a href=http://fmstream.org target=_blank>The Radio Stream
 `cz`: [CRo 2](stream: https://rozhlas.stream/dvojka_mp3_128.mp3 web: https://dvojka.rozhlas.cz/)
 `de`: [Deutschlandfunk](stream: https://st01.sslstream.dlf.de/dlf/01/low/opus/stream.opus web: https://www.deutschlandfunk.de/), [rbb24 Inforadio](stream: https://dispatcher.rndfnk.com/rbb/inforadio/live/mp3/low web: https://www.inforadio.de/)
 `es`: [RNE (ES)](stream: https://dispatcher.rndfnk.com/crtve/rne1/and/mp3/high web: https://www.rtve.es/play/radio/rne/), [Noticias MVS (MX)](stream: https://playerservices.streamtheworld.com/api/livestream-redirect/XHMVSFMAAC.aac web: https://mvsnoticias.com/)
+`fa`: [Radio Farda](stream: https://stream.radiojar.com/cp13r2cpn3quv web: https://www.radiofarda.com/)
 `fi`: [Radio Pooki](stream: https://stream.bauermedia.fi/radiopooki/radiopooki_128.mp3 web: https://rayo.fi/radio-pooki)
 `fr`: [France Info](stream: https://icecast.radiofrance.fr/franceinfo-midfi.mp3 web: https://www.radiofrance.fr/franceinfo), [France Inter](stream: https://icecast.radiofrance.fr/franceinter-lofi.mp3 web: https://www.radiofrance.fr/franceinter)
 `he`: [Jerusalem Radio](stream: https://radio.streamgates.net/stream/101fm web: https://www.jerusalemnet.co.il)

@@ -25,7 +25,7 @@ Tip: You can read live captions [in Chrome](https://support.google.com/chrome/an
 `pl:` [Euronews](stream: fG7PjdiKaBY web: https://pl.euronews.com), [Republika](stream: dzntyCTgJMQ web: https://tvrepublika.pl), [TVP Info](stream: 3jKb-uThfrg web: https://www.tvp.info)
 `pt:` [Euronews](stream: XuZAl-ZPEcA web: https://pt.euronews.com)
 `ro:` [Euronews Romania](stream: IW7WOYL9zm8 web: https://euronews.ro)
-`ru:` [Euronews](stream: lwYzwdBiaho web: https://ru.euronews.com), [DW (DE)](stream: gP7872YRFDk web: https://www.dw.com/ru/live-tv/channel-russian)
+`ru:` [Euronews](stream: lwYzwdBiaho web: https://ru.euronews.com), [Current Time](stream: t9Ilev-uk4w web: https://www.currenttime.tv/), [DW (DE)](stream: gP7872YRFDk web: https://www.dw.com/ru/live-tv/channel-russian)
 `sq:` [Euronews Albania](stream: 2OYg4CHOKJQ web: https://euronews.al)
 `uk:` [TSN](stream: WY8sDvZdWEA web: https://tsn.ua)
 `zh:` [CCTV 4 Asia (CN)](stream: X-HTZdV960U web: https://tv.cctv.com/cctv4asia), [EBC (TW)](stream: E0zhe2gkXBs web: https://news.ebc.net.tw), [CTI (TW)](stream: vr3XyVCR4T0 web: https://ctinews.com), [TVBS (TW)](stream: m_dhMSvUCIc web: https://www.tvbs.com.tw)
