@@ -1506,6 +1506,8 @@ function analyzeURL() {
 //  setLanguage(lang);
 //  storeLangCode(lang);
   
+  elid('rep-num').value = urlKeys.get('r') || 2;
+  adjustRepNum();  
   adjustSpeeds(urlKeys.get('speed'));
 //  clickSplitBy(urlKeys.get('split') || localStorage.getItem('ttsSplitBy') || 'chunks');
   clickSplitBy(urlKeys.get('split') || localStorage.getItem('ttsSplitBy'));
