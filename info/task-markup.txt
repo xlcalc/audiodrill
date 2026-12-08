@@ -1,6 +1,6 @@
 <x-vars lang=en>
 <textarea id="story" class="inherit" style="margin-right: 0.4em; width:90%; font-size:100%" rows="9" placeholder="Paste or type your text here..."></textarea>
-<button id=go-btn class="btn-darker no-tts font-80pc" style="margin-top: 0.2em; border: 1px solid #999; background-color: floralwhite; color: inherit; padding: .5em 1.5em; border-radius: 6px" onclick="makeTaskFromUserText()"><img src=/icon.png width=22px style="vertical-align: text-bottom">  Create a task!  </button>
+<button id=go-btn class="no-tts inherit btn-darker font-90pc border-lgray border-solid-1px rounded" style="margin-top: .2em; padding: .5em 1.2em .6em 1em; background-color: #e0ffe5" onclick="makeTaskFromUserText()"><img src=icon.png style="vertical-align: text-bottom; width:1em"> Create a task</button>
 
 
 <small>Explore how to add formatting and media to your learning activities with simple markup</small>
@@ -197,7 +197,7 @@ The result looks like this:
 
 </div><div id="format-image" hidden>
 
-Use `\{\{img: URL [left/center/right] \}\}` to embed images.
+Use `\{\{img: URL [left/center/right]\}\}` to embed images.
 
 <x-copy>`\{\{img: https://www.un.org/en/img/splash/un-logo.png center\}\}`</x-copy>
 
