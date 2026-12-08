@@ -43,27 +43,28 @@
 }
 .cloze {
   line-height: 1.1em;
-  border: 1px gainsboro dotted;
 /*
+  border: 1px gainsboro dotted;
   border-bottom-color: darkslategray;
   color: #269;
+  box-shadow: rgb(210, 220, 210) 0px 1px 1px;
 */
   outline: none;
   color: var(--a-color);
-  box-shadow: rgb(210, 220, 210) 0px 1px 1px;
+  border: 1px var(--dark-gray3) solid;
+  border-radius: 6px;
+  border-bottom-width: 2px
 }
 
 .cloze::placeholder { color: #888 }
 
 .cloze:focus {
-  border-bottom: 2px var(--a-color) solid;
 /*
+  border-bottom: 2px var(--a-color) solid;
   border-bottom: 2px #66a solid;
   border-bottom: 2px #469 solid;
-  color:#08a;
-  color:#777;
-  color:#448;
 */
+  border-color: var(--a-color);
 }
 
 .dropdown {
@@ -78,14 +79,25 @@
   line-height: 1.2em;
   outline: none;
   background-color: transparent;
-  border: 1px gainsboro solid;
+/*  border: 1px gainsboro solid;*/
+  border: 1px var(--dark-gray3) solid;
+  border-radius: 6px;
+  border-bottom-width: 2px
 }
 
+.dropdown.green, .dropdown.red, .cloze.green, .cloze.red {border-color: currentColor}
+.dropdown:focus {border-color: var(--a-color);}
+/*
 .dropdown:focus {border-bottom: 2px #469 solid;}
+.dropdown:focus{
+  color: var(--a-color);
+  border-color: var(--a-color);
+}
+*/
 
 .dropdown-label {
   position: relative;
-  background-color: white;
+/*  background-color: white;*/
 }
 
 .dropdown-label::after {
@@ -1179,7 +1191,7 @@ const makeTestForm = txt => { //updated 2021-07-23 handle '|' symbol
 
 const checkDropDownList = el => {
 //console.log('Element value',el.value);
-  setElClass(el, 'no-border', el.value);
+//  setElClass(el, 'no-border', el.value);
   if (!el.value) return; // e.g. no selection after click-click 
   
   resetChoiceColor(el);
@@ -5771,7 +5783,7 @@ gstore.taskParts = {
 
     return this.getTask(sectionNum);
   },
-  
+
   getCurrTask() {
 // In the future it might include :section: [lang]
     return [this.header, this.sections[this.currSectionNum]]
@@ -5810,7 +5822,7 @@ gstore.taskParts = {
       const [nodes, sentences] = tstore.sentences.init(el, this.languages[i]);
       this.sectSentences[i] = sentences;
     })
-    
+
     el.remove();
   },
 }
@@ -5880,10 +5892,7 @@ function makeTaskFromUserText() {
   tstore.prevPracticeTipsHidden = elid('practiceTips').hidden;
 
   const txt = debugTask(taText);
-//  loadElementWithText(tstore.backToTaButton + '\n' + txt, 'transcriptText');
   tstore.loadTaskFromText(tstore.backToTaButton + '\n' + txt);
-
-//  showPracticeTips();
 }
 
 function showPracticeTips(prefix = '<br><hr>') {
@@ -5977,7 +5986,6 @@ class PauseExtender {
     this.internalPause = false;
 */
     this.noSoundSinceStart = true;
-
 
     this.handlePlay = this.handlePlay.bind(this);
     this.handlePause = this.handlePause.bind(this);
@@ -6090,7 +6098,7 @@ class PauseExtender {
 	// Handle silence
       this.replayIfNeeded();
   }
-  
+
   replayIfNeeded() {
     // Ignore the silence that comes before any sound
     if (
@@ -6154,7 +6162,7 @@ class PauseExtender {
 
     this.sendConfig(this.options);
   }
-  
+
   postPbr() {
     this.sendConfig({ pbr: this.media.playbackRate });
   }
@@ -6170,7 +6178,7 @@ class PauseExtender {
   workletDebug() {
     this.detector?.port.postMessage({ type: 'consoleLog' });
   }
-  
+
   prepReplay(i) {
     let canReplay = true;
     i = i ? 1 + (this.replayCount || 0) : 0;
