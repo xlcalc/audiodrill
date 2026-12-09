@@ -41,6 +41,7 @@
   margin: 0 0 -1em 0;
   padding-bottom: -1em;
 }
+
 .cloze {
   line-height: 1.1em;
 /*
@@ -51,9 +52,6 @@
 */
   outline: none;
   color: var(--a-color);
-  border: 1px var(--dark-gray3) solid;
-  border-radius: 6px;
-  border-bottom-width: 2px
 }
 
 .cloze::placeholder { color: #888 }
@@ -71,15 +69,18 @@
 /*
   -webkit-appearance: none;
   -moz-appearance: none;
+  outline: none;
+  border: 1px gainsboro solid;
 */
   appearance: none;  
   position: relative;
   z-index: 1; 
   font: inherit;
   line-height: 1.2em;
-  outline: none;
   background-color: transparent;
-/*  border: 1px gainsboro solid;*/
+}
+
+.dropdown, .cloze {
   border: 1px var(--dark-gray3) solid;
   border-radius: 6px;
   border-bottom-width: 2px
@@ -87,10 +88,11 @@
 
 .dropdown.green, .dropdown.red, .cloze.green, .cloze.red {border-color: currentColor}
 .dropdown:focus {border-color: var(--a-color);}
+
 /*
-.dropdown:focus {border-bottom: 2px #469 solid;}
 .dropdown:focus{
   color: var(--a-color);
+  border-bottom: 2px #469 solid;
   border-color: var(--a-color);
 }
 */
@@ -102,7 +104,6 @@
 
 .dropdown-label::after {
   content: "▼";
-/*  color: lightgray;*/
   color: var(--dark-gray3);
   font-size: 60%;
   padding-right: 0.1em;
@@ -194,8 +195,7 @@ input[type=url]:focus {
 
 #player-with-settings {
   position: sticky;
-  top: 6px;
-  max-width: 75vw;
+/*  top: 6px;*/
   max-width: 90vw;
 }
 
@@ -5536,6 +5536,8 @@ tstore.STT = {
   switchIsOn: false,
   
   async toggle(el) {
+    if (gstore.engagedEl) gstore.engagedEl.focus();
+
     this.switchIsOn = el.checked;
     this.set(this.switchIsOn); // to set the tooltip
     mic.isOff = !el.checked;
