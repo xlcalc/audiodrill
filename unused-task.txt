@@ -321,7 +321,7 @@ function taskBoxHeightAdjustOld() { // may be obsolete
 /*
 const testFetchSubs = async () => {
 //  fetch(url) .then(res => res.json()) .then(text => {console.log(res)})
-  const url = 'https://www.youtube.com/youtubei/v1/get_transcript?key=AIzaSyAO_FJ2SlqU8Q4STEHLGCilw_Y9_11qcW8';
+  const url = 'https://www.youtube.com/youtubei/v1/get_transcript?key=[API key]';
   message = {
     method: "POST",
     headers: { "Content-type": "application/json" },
