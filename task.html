@@ -2305,7 +2305,8 @@ const analyzeURLParams = async () => {
       .replace(/~~/g, '\n<))')
       ;
     }
-    loadElementWithText(taskText, 'transcriptText');
+//    loadElementWithText(taskText, 'transcriptText');
+    tstore.loadTaskFromText(taskText);
   }
 
 //  players.ttsLoop = urlKeys.get('ttsloop') || 0;
