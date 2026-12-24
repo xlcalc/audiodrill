@@ -727,6 +727,7 @@ font-s, .font-75pc {font-size: 75%}
 
 .rnd {border-radius: 50% !important}
 .rounded {border-radius: 6px !important}
+.rounded12 {border-radius: 12px !important}
 .right-rounded {border-radius: 0 6px 6px 0 !important}
 .left-rounded {border-radius: 6px 0 0 6px !important}
 
