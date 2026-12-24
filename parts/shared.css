@@ -21,13 +21,16 @@
   --color-overlay-s: #0001;
   --color-overlay-m: #0002;
   --color-overlay-green: #0b83;
+  --color-alpha: 60%;
 }
 
 :root.night-mode {
 /*  --color-text: #665030;*/
   --color-text: #776633;
+  --color-text: hsl(47 100 50 / var(--color-alpha));
   --color-marked-text: #222;
   --a-color: #565;
+  --a-color: hsl(60 95 40 / var(--color-alpha));
   --ah-color: #676;
   --dark-gray: #555;
   --dark-gray: #444;

@@ -3071,11 +3071,15 @@ window.onload = () => {
 }
 
 tstore.nightModeSwitch.init = () => {
-  const elBoxHtml = '<div id="night-mode-switch-box" style="padding-bottom: .7em"></div>';
+  const elBoxHtml = '<span id="night-mode-switch-box" style="padding-bottom: .7em"></span>'
+  + '<span id="setAlphaBox" tip="Text brightness (0–100%)"><input id="setAlpha" class="gray-" type="number" value="70" min="0" max="100" step="1" style="width:40px">%</span>';
 
   elAddHTML(elid('google_translate_el'), elBoxHtml, 'afterend');
 //  elAddHTML(elid('bottomMenu'), elBoxHtml);
   tstore.nightModeSwitch.load();
+
+  tstore.setColorAlpha.init();
+
   gstore.tips.initAll();
 }
 
@@ -5556,6 +5560,27 @@ function setNightMode(cmd) {
   setElClass(document.documentElement, 'night-mode', cmd);
   const addElements = Array.from(document.querySelectorAll('[data-themeable]'));
   setElementsClass(addElements, 'night-mode', cmd);
+
+  tstore.setColorAlpha.showInput(cmd);
+}
+
+tstore.setColorAlpha = {
+  showInput(v) {  if (elid('setAlphaBox')) elid('setAlphaBox').hidden = !v },
+
+  init() {
+    const defaultAlpha = localStorage.getItem('colorAlpha') || '70%';
+    const input = elid('setAlpha');
+    input.value = parseFloat(defaultAlpha);
+    document.documentElement.style.setProperty('--color-alpha', input.value + '%');
+
+    input.oninput = () => {
+      if (input.value < 0) input.value = 0;
+      if (input.value > 100) input.value = 100;
+      document.documentElement.style.setProperty('--color-alpha', input.value + '%');
+      localStorage.setItem('colorAlpha', input.value + '%');
+    }
+
+  },
 }
 
 // experimental 2026-01-02
