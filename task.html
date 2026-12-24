@@ -5910,7 +5910,8 @@ gstore.taskParts = {
   getCurrSectionLang() { return this.languages[this.currSectionNum] },
 
   getSection(text = '', sectionNum = 0) {
-    this.sourceText = text;
+    // this.sourceText = text;
+    this.sourceText = decodedText(text);
     this.header = '';
     this.sections = [];
     this.languages = [];
