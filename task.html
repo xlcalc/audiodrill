@@ -2526,8 +2526,9 @@ function copyWords() {
 */
 const linkToTask = () => {
 //  copyToClipboard('https://audiodrill.com?l=' + encode64(players.currentTask), linkCopiedMsg);
+  const text = tstore.taContent || players.currentTask;
   const mediaKey = tstore.mediaUrl ? '&m=' + tstore.mediaUrl : '';
-  const url = location.origin + '?l=' + encode64(players.currentTask) + mediaKey;
+  const url = location.origin + '?l=' + encode64(text) + mediaKey;
   copyToClipboard(url, linkCopiedMsg);
 
 }
@@ -5910,8 +5911,7 @@ gstore.taskParts = {
   getCurrSectionLang() { return this.languages[this.currSectionNum] },
 
   getSection(text = '', sectionNum = 0) {
-    // this.sourceText = text;
-    this.sourceText = decodedText(text);
+    this.sourceText = text = decodedText(text);
     this.header = '';
     this.sections = [];
     this.languages = [];
