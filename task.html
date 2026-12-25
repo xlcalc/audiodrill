@@ -1509,7 +1509,6 @@ async function getVideoByURL(url, task) {
   players.currentVideoUrl = url;
 
   displayOverlay('');
-//  if (players.videoWidth === -1) setVideoSize(1);
   if (leftCol.hidden) setVideoSize(400);
   
   if (players.flag > 0) {
@@ -2283,7 +2282,6 @@ const analyzeURLParams = async () => {
   const urlKeys = new URLSearchParams(location.search);
   gstore.calledFromWords = urlKeys.get('from-words') !== null;
 
-//  setVideoSize(urlKeys.get('video-size') || localStorage.getItem('videoWidth') || -1);
   setVideoSize(urlKeys.get('video-size'));
 
   const lang = urlKeys.get('lang') || localStorage.getItem('langCode') || 'en';
@@ -2346,9 +2344,7 @@ const analyzeURLParams = async () => {
 
   const mediaFile = urlKeys.get('m');
   if (mediaFile) {
-//    players.autoPlay = urlHasKey('noauto')? 0 : 1; // maybe it should be 0 by default?
-    setVideoSize('max');
-//    getVideoByURL(mediaFile, 'LOAD_SUBS'); 
+    if (!taskText) setVideoSize('max');
     await getVideoByURL(mediaFile, 'LOAD_SUBS'); 
     loadingDone();
 
@@ -3059,10 +3055,7 @@ window.onload = () => {
 
   setPause();
 
-//  setVideoSize(-1);
   tstore.colSplit.init();
-  
-//  gstore.tips.initAll();
 
   adjustPostRecActions('0.7U, 0.7O, U, O');
   
@@ -3077,7 +3070,7 @@ window.onload = () => {
   elid('share-link').innerHTML = uiblox.shareIcon('2 2 20 22', 12);
   elid('share-fragment').innerHTML = uiblox.shareIcon('0 0 24 24', 24);
 
-  setNightMode('default');
+//  setNightMode('default');
 
 //  tstore.wb.init();
 
@@ -3548,7 +3541,6 @@ const setVideoSize = cmd => {
   players.isVideoSizeSet = true;
 
 //console.log('### Left column width', width);
-//  if (width === -1 || ['hide', 'hidden', 'off', 'none'].includes(cmd)) {
   if ([-1, '-1', 'hide', 'hidden', 'off', 'none'].includes(cmd)) {
     leftCol.hidden = true;
     return;
@@ -3563,19 +3555,22 @@ const setVideoSize = cmd => {
   const cmdString = cmd + '';
   if (cmdString.endsWith('%')) width = Math.round(width / 100 * maxWidth);
 
-  if (cmd === 'smaller') width = players.videoWidth - 150;
-  if (cmd === 'bigger') width = players.videoWidth + 150;
-
   if (width < players.minWidth + 50 || cmd === 'min') width = players.minWidth;
+
+// saved width is a priority, except cmd is 'max'
+  width = tstore.colSplit.saved() || width || 400; 
   if (width > maxWidth - 50 || cmd === 'max') width = maxWidth;
 
   tstore.colSplit.taskSize = cmd;
-  const saved = urlHasKey('video-size') ? 0 : tstore.colSplit.saved(); // the learner's own width
-  const wanted = saved || width;
+//  tstore.colSplit.taskSize = width;
+//  const saved = urlHasKey('video-size') ? 0 : tstore.colSplit.saved(); // the learner's own width
+//  const wanted = saved || width;
   // a saved full width brings back the text below the player, except for audio
-  const full = wanted >= maxWidth && !(saved && players.mediaType === 'audio');
-  tstore.colSplit.apply(full ? maxWidth : wanted, full);
-  localStorage.setItem('videoWidth', players.videoWidth);
+//  const full = wanted >= maxWidth && !(saved && players.mediaType === 'audio');
+//  tstore.colSplit.apply(full ? maxWidth : wanted, full);
+//  const full = width >= maxWidth && players.mediaType !== 'audio';
+  tstore.colSplit.apply(width, width >= maxWidth);
+//  localStorage.setItem('videoWidth', players.videoWidth);
 }
 
 const getMaxVideoWidth = () => {
@@ -3880,7 +3875,6 @@ const analyzeXvars = () => {
     
   elid('task-icons').hidden = ['0', 'off', 'hide'].includes(getV('task-icons'));
 
-//  setVideoSize(getUrlKey('video-size') || getV('video-size') || localStorage.getItem('videoWidth') || 1);
   setVideoSize(getUrlKey('video-size') || getV('video-size'));
 
   elid('rep-num').value = getUrlKey('r') || getV('r') || elid('rep-num').value;
@@ -4394,7 +4388,8 @@ const refreshTask = s => {
 }
 
 const processTaskEl = async () => {
-  loadingDone(); 
+  loadingDone();
+  setNightMode('default');
   afterTaskLoaded();
   parseCmdTag('transcriptText');
 
