@@ -950,6 +950,25 @@ h1, h2, h3, h4, h5, h6 {
   #page-row.video-full > #left-column:has(#player-box-bgr:hover) + #col-splitter .col-grip {opacity: .45}
   #page-row.video-full > #col-splitter:is(:hover, :focus-visible) .col-grip, .col-resizing #page-row .col-grip {opacity: 1}
 }
+
+body:has(#page-row.video-full) {
+  .main-page {margin: 0}
+
+  #page-row, #topMenuBtn {background-color: black}
+
+  #yt-video, #html-video {
+    border-radius: 0 !important;
+    margin-top: 0;
+  }
+
+  #player-title {display: none}
+
+  .left-column {
+    margin-right: 0;
+    width: stretch;
+  }
+}
+
 #col-splitter .col-grip { /* a pill with three dots */
   --grip-color: var(--dark-gray3);
   position: sticky;
@@ -3072,7 +3091,7 @@ window.onload = () => {
 
 tstore.nightModeSwitch.init = () => {
   const elBoxHtml = '<span id="night-mode-switch-box" style="padding-bottom: .7em"></span>'
-  + '<span id="setAlphaBox" tip="Text brightness (0–100%)"><input id="setAlpha" class="gray-" type="number" value="60" min="0" max="100" step="1" style="width:40px">%</span>';
+  + '<span id="setAlphaBox" tip="Text brightness (0–100%)"><input id="setAlpha" class="gray-" type="number" value="65" min="0" max="100" step="1" style="width:40px">%</span>';
 
   elAddHTML(elid('google_translate_el'), elBoxHtml, 'afterend');
 //  elAddHTML(elid('bottomMenu'), elBoxHtml);
@@ -3286,19 +3305,22 @@ const setPlayerSpeed = v => {
 
 const isScreenNarrow = () => document.body.clientWidth <= 700;
 
-const setLeftColWidth = lw => { // could be used to resize the video
+const setLeftColWidth = lw => { // used to resize the video
   ytPlayer.style.width = lw + 'px';
   ytPlayer.style.height = (lw * 9 / 16) + 'px';
 // Setting width and height in style has the highest priority and may be bad 
 // if the window is resized to narrow. Styling via classes would work better.
 
   const wmax = lw >= getMaxVideoWidth();
-  ytPlayer.style.marginTop = wmax ? '0' : '';
-  qsel('.main-page').style.margin = wmax ? '0' : '';
-  elid('page-row').style.backgroundColor = wmax ? 'black' : '';
-  leftCol.style.width = wmax ? 'stretch' : '';
+/*
+  ytPlayer.style.marginTop = 
+  elid('html-video').style.marginTop = 
+  qsel('.main-page').style.margin = 
   leftCol.style.marginRight = wmax ? '0' : '';
+  leftCol.style.width = wmax ? 'stretch' : '';
+  elid('page-row').style.backgroundColor = 
   elid('topMenuBtn').style.backgroundColor = wmax ? 'black' : '';
+*/
   setElClass(elid('page-row'), 'video-full', wmax); // moves the column divider onto the video
   
   if (players.mediaInTask) return;
@@ -5568,8 +5590,8 @@ tstore.setColorAlpha = {
   showInput(v) {  if (elid('setAlphaBox')) elid('setAlphaBox').hidden = !v },
 
   init() {
-    const defaultAlpha = localStorage.getItem('colorAlpha') || '70%';
     const input = elid('setAlpha');
+    const defaultAlpha = localStorage.getItem('colorAlpha') || input.value;
     input.value = parseFloat(defaultAlpha);
     document.documentElement.style.setProperty('--color-alpha', input.value + '%');
 
