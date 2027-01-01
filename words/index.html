@@ -2146,7 +2146,7 @@ const renderTA = async (txt, flip = false, bothSides = false, acro = false) => {
   parseMarkTag(ta);
   gstore.tips.initAll();
 
-  if (taLines.length === 1) handleQuery(taLines[0]);
+  if (taLines.length === 1) showRef(taLines[0].textContent);
 
   return; 
 } // End renderTA()
