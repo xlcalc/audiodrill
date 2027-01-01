@@ -2136,8 +2136,8 @@ const renderTA = async (txt, flip = false, bothSides = false, acro = false) => {
 
   ta.innerHTML = gstore.vocab.renderTag(htext, 'writing practice');
 
-  ta.querySelectorAll('.ta-line')
-    .forEach(
+  const taLines = ta.querySelectorAll('.ta-line');
+  taLines.forEach(
       el => el.onclick = () => handleQuery(el)
     );
 
@@ -2145,6 +2145,9 @@ const renderTA = async (txt, flip = false, bothSides = false, acro = false) => {
   parseTTSTag(ta);
   parseMarkTag(ta);
   gstore.tips.initAll();
+
+  if (taLines.length === 1) handleQuery(taLines[0]);
+
   return; 
 } // End renderTA()
 
