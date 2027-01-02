@@ -1,4 +1,7 @@
 :root {
+  --hue-primary: 150;
+  --hue-active: 150;
+  accent-color: hsl(var(--hue-active) 50 40);
   --color-text: DarkSlateGray;
   --color-marked-text: DarkSlateGray;
   --a-color: #2069a0;
@@ -27,13 +30,21 @@
 }
 
 :root.night-mode {
-/*  --color-text: #665030;*/
+/*  --color-text: #665030;
   --color-text: #776633;
-  --color-text: hsl(47 100 50 / var(--color-alpha));
+*/
+  --hue-primary: 47;
+  --hue-active: 60;
+  accent-color: hsl(var(--hue-active) 100 calc(var(--color-alpha) / 2.5));
+  --color-text: hsl(var(--hue-primary) 100 50 / var(--color-alpha));
   --color-marked-text: #222;
+/*
   --a-color: #565;
   --a-color: hsl(60 95 40 / var(--color-alpha));
   --ah-color: #676;
+*/
+  --a-color: hsl(var(--hue-active) 95 40 / var(--color-alpha));
+  --ah-color: hsl(var(--hue-active) 95 46 / var(--color-alpha));
   --dark-gray: #555;
   --dark-gray: #444;
   --dark-gray2: #666;
@@ -323,22 +334,26 @@ border-radius: 50%;
   margin-right: 0.2em;
   padding: 0;
   vertical-align: 0.1em;
-  height: 1.2em;
+  width: 1.3em;
+  height: 1.3em;
   border: none;
 /*  outline-color: var(--a-color);
   border-radius: 4px;
 */
   border-radius: 50%;
   line-height: 0.5em;
-  font-size: 75%;
-  color: #99a;
+  font-size: 95%;
+/*  color: #99a; */
   color: #adb5bd;
   cursor: pointer;
 }
 
 .tts-speak-task:is(:hover, :focus) {
+/*
   color: #67a;
   color: #6ea8dc;
+*/
+  color: hsl(var(--hue-primary) 40 60);
 }
 
 .tts-speak-alt {
@@ -447,18 +462,22 @@ border-radius: 50%;
 input:checked + .slider:before, .switch-on:before {
   float:right;
   box-shadow: 0 0 0.1em #269;
+  box-shadow: 0 0 0.1em hsl(var(--hue-active) 50 40);
 }
 
 input:checked + .slider, .switch-on {
   background-color: #17e !important;
+  background-color: hsl(var(--hue-active) 50 40) !important;
 }
 
 input:checked + .slider:hover, .switch-on:hover  {
   background-color: #06d !important;
+  background-color: hsl(var(--hue-active) 50 50) !important;
 }
 
 input:focus + .slider {
   box-shadow: 0 0 1px #28e;
+  box-shadow: 0 0 1px hsl(var(--hue-active) 50 50);
 }
 
 /* Rounded sliders */
@@ -479,7 +498,7 @@ input:focus + .slider {
 }
 
 hr {
-  opacity:.4;
+  opacity: .3;
 /*
   margin-bottom: -0.5em;
   border-color: var(--btn-lighgray);
